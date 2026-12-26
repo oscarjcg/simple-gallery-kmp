@@ -1,0 +1,7 @@
+TEAM_ID=
+
+PRODUCT_NAME=Simple_gallery
+PRODUCT_BUNDLE_IDENTIFIER=com.example.simple_gallery.Simple_gallery$(TEAM_ID)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0
