@@ -40,7 +40,12 @@ android {
         }
     }
     buildTypes {
+        debug {
+            val debugApiUrl = providers.gradleProperty("simpleGallery.debugApiUrl").get()
+            buildConfigField("String", "API_URL", "\"$debugApiUrl\"")
+        }
         release {
+            buildConfigField("String", "API_URL", "\"https://sg-dotnet.codename-project.com/\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -53,6 +58,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 }
