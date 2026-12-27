@@ -38,6 +38,7 @@ kotlin {
         commonMain.dependencies {
             api(libs.androidx.lifecycle.viewmodel)
             api(libs.kotlinx.coroutines.core)
+            implementation(libs.koin.core.viewmodel)
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.contentNegotiation)
             implementation(libs.ktor.serialization.kotlinxJson)

@@ -1,0 +1,54 @@
+package com.example.simple_gallery.di
+
+import com.example.simple_gallery.CATEGORIES_JSON
+import com.example.simple_gallery.channelJson
+import com.example.simple_gallery.data.GalleryApi
+import com.example.simple_gallery.discover.DiscoverUiState
+import com.example.simple_gallery.discover.DiscoverViewModel
+import com.example.simple_gallery.respondJson
+import com.example.simple_gallery.testApi
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.koin.dsl.koinApplication
+import org.koin.dsl.module
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
+import kotlin.test.Test
+import kotlin.test.assertIs
+import kotlin.test.assertSame
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class KoinTest {
+
+    private val gallery = galleryModule("https://example.test/", emptyMap())
+
+    @BeforeTest
+    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @AfterTest
+    fun tearDown() = Dispatchers.resetMain()
+
+    @Test
+    fun sharesOneApi() {
+        val koin = koinApplication { modules(gallery) }.koin
+
+        assertSame(koin.get<GalleryApi>(), koin.get<GalleryApi>())
+    }
+
+    @Test
+    fun givesTheApiToTheDiscoverViewModel() = runTest {
+        val fakeApi = testApi { request ->
+            respondJson(if (request.url.encodedPath == "/api/channel") "[${channelJson(1)}]" else CATEGORIES_JSON)
+        }
+        val koin = koinApplication { modules(gallery, module { single { fakeApi } }) }.koin
+
+        val state = koin.get<DiscoverViewModel>().state.first { it != DiscoverUiState.Loading }
+
+        assertIs<DiscoverUiState.Content>(state)
+    }
+}

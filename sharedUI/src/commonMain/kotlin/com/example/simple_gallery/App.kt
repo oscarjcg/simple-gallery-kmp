@@ -22,17 +22,16 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.simple_gallery.components.BottomBar
 import com.example.simple_gallery.components.Tab
 import com.example.simple_gallery.discover.DiscoverScreen
-import com.example.simple_gallery.discover.DiscoverViewModel
 import com.example.simple_gallery.theme.GalleryColors
 import com.example.simple_gallery.theme.GalleryTheme
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun App(container: AppContainer) {
+fun App() {
     GalleryTheme {
         var selectedTab by rememberSaveable { mutableStateOf(Tab.Discover) }
         // Keeps each tab's scroll position while another tab is open.
@@ -49,7 +48,7 @@ fun App(container: AppContainer) {
                 tabStates.SaveableStateProvider(selectedTab) {
                     when (selectedTab) {
                         Tab.Discover -> DiscoverScreen(
-                            viewModel = viewModel { DiscoverViewModel(container.api) },
+                            viewModel = koinViewModel(),
                             onShowMore = { selectedTab = Tab.Browse },
                         )
                         // Replaced when the Browse and Search designs are built.

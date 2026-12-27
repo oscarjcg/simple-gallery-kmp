@@ -15,9 +15,8 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
 
-        val container = (application as GalleryApplication).container
         setContent {
-            App(container)
+            App()
         }
     }
 }
