@@ -1,6 +1,7 @@
 package com.example.simple_gallery.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -30,9 +30,9 @@ import simple_gallery.sharedui.generated.resources.live_channels_count
 
 /** Category with a cover made from the previews of its channels. */
 @Composable
-fun CategoryCoverCard(summary: CategorySummary, modifier: Modifier = Modifier) {
+fun CategoryCoverCard(summary: CategorySummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.semantics(mergeDescendants = true) {},
+        modifier = modifier.clip(TappableCardShape).clickable(onClick = onClick),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Cover(summary.coverPreviews)

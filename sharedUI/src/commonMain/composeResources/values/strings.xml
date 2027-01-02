@@ -17,6 +17,7 @@
     </plurals>
     <string name="channel_type_video">Video</string>
     <string name="channel_type_model_3d">3D model</string>
+    <string name="back">Back</string>
     <string name="loading">Loading</string>
     <string name="gallery_error_title">We couldn’t load the gallery</string>
     <string name="gallery_error_message">Check your connection and try again.</string>

@@ -54,6 +54,7 @@ fun BrowseScreen(
     viewModel: BrowseViewModel,
     selectedTab: BrowseTab,
     onSelectTab: (BrowseTab) -> Unit,
+    onOpenCategory: (Category) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -61,6 +62,7 @@ fun BrowseScreen(
         state = state,
         selectedTab = selectedTab,
         onSelectTab = onSelectTab,
+        onOpenCategory = onOpenCategory,
         onRetry = viewModel::retry,
         modifier = modifier,
     )
@@ -71,6 +73,7 @@ private fun BrowseScreen(
     state: BrowseUiState,
     selectedTab: BrowseTab,
     onSelectTab: (BrowseTab) -> Unit,
+    onOpenCategory: (Category) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -95,7 +98,7 @@ private fun BrowseScreen(
                 onRetry = onRetry,
             )
             is BrowseUiState.Content -> when (selectedTab) {
-                BrowseTab.Categories -> Categories(state.categories, categoriesListState)
+                BrowseTab.Categories -> Categories(state.categories, onOpenCategory, categoriesListState)
                 BrowseTab.LiveChannels -> LiveChannels(state.channels, channelsListState)
             }
         }
@@ -137,14 +140,21 @@ private fun BrowseTabs(selected: BrowseTab, onSelect: (BrowseTab) -> Unit, modif
 }
 
 @Composable
-private fun Categories(categories: List<CategorySummary>, listState: LazyListState, modifier: Modifier = Modifier) {
+private fun Categories(
+    categories: List<CategorySummary>,
+    onOpenCategory: (Category) -> Unit,
+    listState: LazyListState,
+    modifier: Modifier = Modifier,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         state = listState,
         contentPadding = ListPadding,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        items(categories, key = { it.category.id }) { CategoryCoverCard(it) }
+        items(categories, key = { it.category.id }) { summary ->
+            CategoryCoverCard(summary, onClick = { onOpenCategory(summary.category) })
+        }
     }
 }
 
@@ -176,7 +186,13 @@ private val PreviewContent = BrowseUiState.Content(
 @Composable
 private fun BrowseCategoriesPreview() {
     GalleryTheme {
-        BrowseScreen(state = PreviewContent, selectedTab = BrowseTab.Categories, onSelectTab = {}, onRetry = {})
+        BrowseScreen(
+            state = PreviewContent,
+            selectedTab = BrowseTab.Categories,
+            onSelectTab = {},
+            onOpenCategory = {},
+            onRetry = {},
+        )
     }
 }
 
@@ -184,6 +200,12 @@ private fun BrowseCategoriesPreview() {
 @Composable
 private fun BrowseLiveChannelsPreview() {
     GalleryTheme {
-        BrowseScreen(state = PreviewContent, selectedTab = BrowseTab.LiveChannels, onSelectTab = {}, onRetry = {})
+        BrowseScreen(
+            state = PreviewContent,
+            selectedTab = BrowseTab.LiveChannels,
+            onSelectTab = {},
+            onOpenCategory = {},
+            onRetry = {},
+        )
     }
 }

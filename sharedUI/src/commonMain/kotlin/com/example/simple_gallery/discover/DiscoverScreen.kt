@@ -59,15 +59,27 @@ private val TitleGap = 14.dp
 private const val CATEGORY_COLUMNS = 2
 
 @Composable
-fun DiscoverScreen(viewModel: DiscoverViewModel, onShowMore: () -> Unit, modifier: Modifier = Modifier) {
+fun DiscoverScreen(
+    viewModel: DiscoverViewModel,
+    onOpenCategory: (Category) -> Unit,
+    onShowMore: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    DiscoverScreen(state = state, onRetry = viewModel::retry, onShowMore = onShowMore, modifier = modifier)
+    DiscoverScreen(
+        state = state,
+        onRetry = viewModel::retry,
+        onOpenCategory = onOpenCategory,
+        onShowMore = onShowMore,
+        modifier = modifier,
+    )
 }
 
 @Composable
 private fun DiscoverScreen(
     state: DiscoverUiState,
     onRetry: () -> Unit,
+    onOpenCategory: (Category) -> Unit,
     onShowMore: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -79,12 +91,17 @@ private fun DiscoverScreen(
             onRetry = onRetry,
             modifier = modifier,
         )
-        is DiscoverUiState.Content -> Content(state, onShowMore, modifier)
+        is DiscoverUiState.Content -> Content(state, onOpenCategory, onShowMore, modifier)
     }
 }
 
 @Composable
-private fun Content(content: DiscoverUiState.Content, onShowMore: () -> Unit, modifier: Modifier = Modifier) {
+private fun Content(
+    content: DiscoverUiState.Content,
+    onOpenCategory: (Category) -> Unit,
+    onShowMore: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val sideMargin = Modifier.padding(horizontal = SideMargin)
 
     LazyColumn(modifier = modifier.fillMaxSize(), contentPadding = PaddingValues(top = 12.dp, bottom = 24.dp)) {
@@ -105,7 +122,7 @@ private fun Content(content: DiscoverUiState.Content, onShowMore: () -> Unit, mo
                 modifier = sideMargin.padding(top = SectionGap, bottom = TitleGap),
             )
         }
-        items(content.categories.chunked(CATEGORY_COLUMNS)) { CategoryRow(it, sideMargin) }
+        items(content.categories.chunked(CATEGORY_COLUMNS)) { CategoryRow(it, onOpenCategory, sideMargin) }
 
         item {
             SectionTitle(
@@ -168,9 +185,13 @@ private fun PopularChannels(channels: List<Channel>, modifier: Modifier = Modifi
 }
 
 @Composable
-private fun CategoryRow(categories: List<Category>, modifier: Modifier = Modifier) {
+private fun CategoryRow(
+    categories: List<Category>,
+    onOpenCategory: (Category) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(modifier = modifier.padding(bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        categories.forEach { CategoryCard(it, Modifier.weight(1f)) }
+        categories.forEach { CategoryCard(it, onClick = { onOpenCategory(it) }, modifier = Modifier.weight(1f)) }
         repeat(CATEGORY_COLUMNS - categories.size) { Spacer(Modifier.weight(1f)) }
     }
 }
@@ -201,6 +222,7 @@ private fun DiscoverContentPreview() {
                 recommendedChannels = channels.take(4),
             ),
             onRetry = {},
+            onOpenCategory = {},
             onShowMore = {},
         )
     }
@@ -210,6 +232,6 @@ private fun DiscoverContentPreview() {
 @Composable
 private fun DiscoverFailedPreview() {
     GalleryTheme {
-        DiscoverScreen(state = DiscoverUiState.Failed, onRetry = {}, onShowMore = {})
+        DiscoverScreen(state = DiscoverUiState.Failed, onRetry = {}, onOpenCategory = {}, onShowMore = {})
     }
 }

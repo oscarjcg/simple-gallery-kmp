@@ -1,6 +1,7 @@
 package com.example.simple_gallery.di
 
 import com.example.simple_gallery.browse.BrowseViewModel
+import com.example.simple_gallery.category.CategoryViewModel
 import com.example.simple_gallery.data.GalleryApi
 import com.example.simple_gallery.data.configureGalleryClient
 import com.example.simple_gallery.discover.DiscoverViewModel
@@ -24,4 +25,6 @@ internal fun galleryModule(baseUrl: String, headers: Map<String, String>): Modul
     single { GalleryApi(HttpClient { configureGalleryClient(baseUrl, headers) }) }
     viewModelOf(::DiscoverViewModel)
     viewModelOf(::BrowseViewModel)
+    // The category comes from the screen that opens it, with parametersOf(category).
+    viewModelOf(::CategoryViewModel)
 }

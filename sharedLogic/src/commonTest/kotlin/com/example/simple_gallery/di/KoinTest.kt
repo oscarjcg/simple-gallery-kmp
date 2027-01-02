@@ -3,7 +3,9 @@ package com.example.simple_gallery.di
 import com.example.simple_gallery.CATEGORIES_JSON
 import com.example.simple_gallery.browse.BrowseUiState
 import com.example.simple_gallery.browse.BrowseViewModel
+import com.example.simple_gallery.category.CategoryViewModel
 import com.example.simple_gallery.channelJson
+import com.example.simple_gallery.data.Category
 import com.example.simple_gallery.data.GalleryApi
 import com.example.simple_gallery.discover.DiscoverUiState
 import com.example.simple_gallery.discover.DiscoverViewModel
@@ -16,11 +18,13 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import org.koin.core.parameter.parametersOf
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertSame
 
@@ -54,5 +58,14 @@ class KoinTest {
 
         assertIs<DiscoverUiState.Content>(discover)
         assertIs<BrowseUiState.Content>(browse)
+    }
+
+    @Test
+    fun givesTheOpenedCategoryToTheCategoryViewModel() {
+        val fakeApi = testApi { respondJson("[]") }
+        val koin = koinApplication { modules(gallery, module { single { fakeApi } }) }.koin
+        val category = Category(2, "3D Models", "image")
+
+        assertEquals(category, koin.get<CategoryViewModel> { parametersOf(category) }.category)
     }
 }
