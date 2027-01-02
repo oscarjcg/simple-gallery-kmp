@@ -22,6 +22,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.simple_gallery.browse.BrowseScreen
+import com.example.simple_gallery.browse.BrowseTab
 import com.example.simple_gallery.components.BottomBar
 import com.example.simple_gallery.components.Tab
 import com.example.simple_gallery.discover.DiscoverScreen
@@ -34,6 +36,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun App() {
     GalleryTheme {
         var selectedTab by rememberSaveable { mutableStateOf(Tab.Discover) }
+        var browseTab by rememberSaveable { mutableStateOf(BrowseTab.Categories) }
         // Keeps each tab's scroll position while another tab is open.
         val tabStates = rememberSaveableStateHolder()
 
@@ -49,10 +52,18 @@ fun App() {
                     when (selectedTab) {
                         Tab.Discover -> DiscoverScreen(
                             viewModel = koinViewModel(),
-                            onShowMore = { selectedTab = Tab.Browse },
+                            onShowMore = {
+                                browseTab = BrowseTab.LiveChannels
+                                selectedTab = Tab.Browse
+                            },
                         )
-                        // Replaced when the Browse and Search designs are built.
-                        Tab.Browse, Tab.Search -> Text(
+                        Tab.Browse -> BrowseScreen(
+                            viewModel = koinViewModel(),
+                            selectedTab = browseTab,
+                            onSelectTab = { browseTab = it },
+                        )
+                        // Replaced when the Search design is built.
+                        Tab.Search -> Text(
                             text = stringResource(selectedTab.label),
                             style = MaterialTheme.typography.headlineMedium,
                             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),

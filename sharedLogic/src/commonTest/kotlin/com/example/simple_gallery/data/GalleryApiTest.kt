@@ -41,6 +41,16 @@ class GalleryApiTest {
     }
 
     @Test
+    fun encodesTheCategoryNameInTheAddress() = runTest {
+        val api = testApi { request ->
+            assertEquals("https://example.test/api/category/byname/3D%20Models/channels", request.url.toString())
+            respondJson("[${channelJson(6)}]")
+        }
+
+        assertEquals(listOf(6), api.categoryChannels("3D Models").map { it.id })
+    }
+
+    @Test
     fun sendsExtraHeaders() = runTest {
         val api = testApi(headers = mapOf("X-Test" to "yes")) { request ->
             assertEquals("yes", request.headers["X-Test"])

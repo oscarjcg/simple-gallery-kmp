@@ -1,5 +1,6 @@
 package com.example.simple_gallery.di
 
+import com.example.simple_gallery.browse.BrowseViewModel
 import com.example.simple_gallery.data.GalleryApi
 import com.example.simple_gallery.data.configureGalleryClient
 import com.example.simple_gallery.discover.DiscoverViewModel
@@ -22,4 +23,5 @@ fun initKoin(baseUrl: String, headers: Map<String, String> = emptyMap()) {
 internal fun galleryModule(baseUrl: String, headers: Map<String, String>): Module = module {
     single { GalleryApi(HttpClient { configureGalleryClient(baseUrl, headers) }) }
     viewModelOf(::DiscoverViewModel)
+    viewModelOf(::BrowseViewModel)
 }

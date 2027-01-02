@@ -9,10 +9,16 @@
     <string name="recommended_categories">categories</string>
     <string name="recommended_simulation">simulation</string>
     <string name="show_more">Show more</string>
+    <string name="browse_categories">Categories</string>
+    <string name="browse_live_channels">Live channels</string>
+    <plurals name="live_channels_count">
+        <item quantity="one">%1$d live channel</item>
+        <item quantity="other">%1$d live channels</item>
+    </plurals>
     <string name="channel_type_video">Video</string>
     <string name="channel_type_model_3d">3D model</string>
     <string name="loading">Loading</string>
-    <string name="discover_error_title">We couldn’t load the gallery</string>
-    <string name="discover_error_message">Check your connection and try again.</string>
+    <string name="gallery_error_title">We couldn’t load the gallery</string>
+    <string name="gallery_error_message">Check your connection and try again.</string>
     <string name="try_again">Try again</string>
 </resources>

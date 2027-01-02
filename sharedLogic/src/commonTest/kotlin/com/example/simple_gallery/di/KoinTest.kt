@@ -1,6 +1,8 @@
 package com.example.simple_gallery.di
 
 import com.example.simple_gallery.CATEGORIES_JSON
+import com.example.simple_gallery.browse.BrowseUiState
+import com.example.simple_gallery.browse.BrowseViewModel
 import com.example.simple_gallery.channelJson
 import com.example.simple_gallery.data.GalleryApi
 import com.example.simple_gallery.discover.DiscoverUiState
@@ -41,14 +43,16 @@ class KoinTest {
     }
 
     @Test
-    fun givesTheApiToTheDiscoverViewModel() = runTest {
+    fun givesTheApiToTheViewModels() = runTest {
         val fakeApi = testApi { request ->
-            respondJson(if (request.url.encodedPath == "/api/channel") "[${channelJson(1)}]" else CATEGORIES_JSON)
+            respondJson(if (request.url.encodedPath == "/api/category") CATEGORIES_JSON else "[${channelJson(1)}]")
         }
         val koin = koinApplication { modules(gallery, module { single { fakeApi } }) }.koin
 
-        val state = koin.get<DiscoverViewModel>().state.first { it != DiscoverUiState.Loading }
+        val discover = koin.get<DiscoverViewModel>().state.first { it != DiscoverUiState.Loading }
+        val browse = koin.get<BrowseViewModel>().state.first { it != BrowseUiState.Loading }
 
-        assertIs<DiscoverUiState.Content>(state)
+        assertIs<DiscoverUiState.Content>(discover)
+        assertIs<BrowseUiState.Content>(browse)
     }
 }

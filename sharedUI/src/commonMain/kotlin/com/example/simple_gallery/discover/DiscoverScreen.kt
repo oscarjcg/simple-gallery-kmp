@@ -2,7 +2,6 @@ package com.example.simple_gallery.discover
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -26,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -37,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.simple_gallery.components.CategoryCard
 import com.example.simple_gallery.components.ChannelCard
 import com.example.simple_gallery.components.ErrorMessage
+import com.example.simple_gallery.components.LoadingIndicator
 import com.example.simple_gallery.components.RemoteImage
 import com.example.simple_gallery.components.SectionTitle
 import com.example.simple_gallery.data.Category
@@ -46,9 +44,8 @@ import com.example.simple_gallery.theme.GalleryTheme
 import org.jetbrains.compose.resources.stringResource
 import simple_gallery.sharedui.generated.resources.Res
 import simple_gallery.sharedui.generated.resources.app_name
-import simple_gallery.sharedui.generated.resources.discover_error_message
-import simple_gallery.sharedui.generated.resources.discover_error_title
-import simple_gallery.sharedui.generated.resources.loading
+import simple_gallery.sharedui.generated.resources.gallery_error_message
+import simple_gallery.sharedui.generated.resources.gallery_error_title
 import simple_gallery.sharedui.generated.resources.popular_channels
 import simple_gallery.sharedui.generated.resources.recommended
 import simple_gallery.sharedui.generated.resources.recommended_categories
@@ -75,22 +72,14 @@ private fun DiscoverScreen(
     modifier: Modifier = Modifier,
 ) {
     when (state) {
-        DiscoverUiState.Loading -> Loading(modifier)
+        DiscoverUiState.Loading -> LoadingIndicator(modifier)
         DiscoverUiState.Failed -> ErrorMessage(
-            title = stringResource(Res.string.discover_error_title),
-            message = stringResource(Res.string.discover_error_message),
+            title = stringResource(Res.string.gallery_error_title),
+            message = stringResource(Res.string.gallery_error_message),
             onRetry = onRetry,
             modifier = modifier,
         )
         is DiscoverUiState.Content -> Content(state, onShowMore, modifier)
-    }
-}
-
-@Composable
-private fun Loading(modifier: Modifier = Modifier) {
-    val description = stringResource(Res.string.loading)
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(Modifier.semantics { contentDescription = description })
     }
 }
 
